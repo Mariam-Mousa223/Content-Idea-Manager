@@ -7,9 +7,10 @@
 
 body {
     background: #090d16;
-    background-image: 
+    background-image:
         radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%),
         radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.12) 0px, transparent 50%);
+    background-attachment: fixed;
     color: #f8fafc;
     min-height: 100vh;
     padding: 24px;
@@ -19,15 +20,16 @@ body {
     max-width: 1250px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: 380px minmax(0, 1fr);
     gap: 24px;
+    align-items: start;
 }
 
 .sidebar {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: 380px;
+    min-width: 0;
 }
 
 .brand {
@@ -45,6 +47,7 @@ body {
     background: rgba(30, 41, 59, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -71,6 +74,7 @@ input[type="text"], textarea {
     font-size: 14px;
     outline: none;
     transition: all 0.2s;
+    min-width: 0;
 }
 
 textarea {
@@ -208,12 +212,15 @@ button {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
 }
 
 .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
     background: rgba(30, 41, 59, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 12px 20px;
@@ -222,6 +229,7 @@ button {
 
 .filters-wrapper {
     display: flex;
+    flex-wrap: wrap;
     gap: 14px;
     align-items: center;
 }
@@ -231,6 +239,7 @@ button {
     font-size: 13px;
     border-radius: 6px;
     width: 180px;
+    max-width: 100%;
 }
 
 .filter-box {
@@ -241,13 +250,13 @@ button {
 
 .filter-box label { font-size: 13px; color: #94a3b8; }
 
-.stats-badge { font-size: 13px; color: #94a3b8; }
+.stats-badge { font-size: 13px; color: #94a3b8; white-space: nowrap; }
 .stats-badge span { color: #f59e0b; font-weight: 700; }
 
 /* Ideas Grid */
 .ideas-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 16px;
 }
 
@@ -255,6 +264,7 @@ button {
     background: rgba(30, 41, 59, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 14px;
     padding: 18px;
     display: flex;
@@ -262,6 +272,7 @@ button {
     justify-content: space-between;
     gap: 14px;
     transition: all 0.2s ease;
+    min-width: 0;
 }
 
 .idea-card:hover {
@@ -274,6 +285,8 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .tag-type {
@@ -301,12 +314,14 @@ button {
     font-weight: 600;
     margin-bottom: 6px;
     color: #f8fafc;
+    overflow-wrap: anywhere;
 }
 
 .idea-body p {
     font-size: 13px;
     color: #94a3b8;
     line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .idea-actions {
@@ -329,29 +344,81 @@ button {
 .btn-delete { background: rgba(239, 68, 68, 0.15); color: #f87171; }
 .btn-delete:hover { background: rgba(239, 68, 68, 0.3); }
 
-
 .back-link {
     display: inline-block;
-    margin-top: 15px;
-    margin-left: 0px;
+    margin-top: 20px;
     color: #f59e0b;
     text-decoration: none;
     font-weight: 600;
-    
 }
 
 .back-link:hover {
     text-decoration: underline;
 }
-.back-link::before {
-  content: "← "; 
-  margin-right: 6px; 
-  display: inline-block;
-  transition: transform 0.2s ease; 
-}
 
+.back-link::before {
+    content: "← ";
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
 
 .back-link:hover::before {
-  transform: translateX(-4px); 
+    transform: translateX(-4px);
 }
 
+/* =====================================================
+   Responsive
+   ===================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+
+    .app-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    /* 16px يمنع الآيفون من عمل zoom لما تضغطي على الخانة */
+    input[type="text"], textarea, .search-input {
+        font-size: 16px;
+    }
+
+    .top-bar {
+        padding: 12px 14px;
+    }
+
+    .filters-wrapper {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    /* خانة البحث تاخد الصف كله */
+    .filter-box:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .filter-box:first-child .search-input {
+        width: 100%;
+    }
+
+    .filter-box {
+        min-width: 0;
+    }
+
+    .filter-box .custom-dropdown {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .small-dd .dropdown-selected {
+        min-width: 0;
+    }
+}
